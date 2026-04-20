@@ -16,13 +16,7 @@ body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;o
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
 @keyframes scanline{0%{top:-10%}100%{top:110%}}
-nav{
-  position:sticky;top:0;z-index:100;
-  background:rgba(10,10,10,0.9);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  padding:16px 40px;
-  display:flex;align-items:center;justify-content:space-between;
-}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:2px;color:var(--accent)}
 .nav-links{display:flex;gap:32px}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;cursor:pointer}
@@ -32,7 +26,7 @@ section{padding:80px 40px;max-width:900px;margin:0 auto}
 .tag{font-size:12px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;animation:slideIn 0.6s ease both}
 h1.name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,8vw,96px);line-height:0.95;letter-spacing:-2px;margin-bottom:24px;animation:fadeUp 0.8s ease 0.2s both}
 .name-line{display:block}
-.name-line.highlight{color:var(--accent);-webkit-text-stroke:0px;text-shadow:0 0 40px rgba(0,255,136,0.3)}
+.name-line.highlight{color:var(--accent);text-shadow:0 0 40px rgba(0,255,136,0.3)}
 .hero-desc{font-size:14px;color:var(--muted);line-height:2;max-width:480px;margin-bottom:48px;animation:fadeUp 0.8s ease 0.4s both}
 .btn-row{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.6s both}
 .btn{padding:14px 28px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s}
@@ -48,19 +42,33 @@ h2.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:36px;le
 .skill-icon{font-size:24px;margin-bottom:12px}
 .skill-name{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:6px}
 .skill-level{height:2px;background:var(--border);margin-top:12px}
-.skill-fill{height:100%;background:var(--accent);transition:width 1s ease}
+.skill-fill{height:100%;background:var(--accent)}
 .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
 .project-card{background:var(--surface);padding:32px 28px;transition:background 0.2s;cursor:pointer;position:relative;overflow:hidden}
 .project-card:hover{background:var(--surface2)}
 .project-card:hover .proj-arrow{transform:translate(4px,-4px)}
+.project-card.featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.project-card.featured .proj-content{padding:32px 28px}
+.project-card.featured .proj-preview{background:var(--surface2);display:flex;align-items:center;justify-content:center;padding:32px;border-left:1px solid var(--border);position:relative;overflow:hidden}
 .proj-num{font-size:11px;color:var(--muted);letter-spacing:3px;margin-bottom:16px}
 .proj-title{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;margin-bottom:10px;line-height:1.2}
 .proj-desc{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:20px}
 .proj-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .proj-tag{font-size:10px;padding:4px 10px;border:1px solid var(--border);color:var(--muted);letter-spacing:1px}
+.proj-tag.live{border-color:#00ff88;color:#00ff88}
 .proj-arrow{font-size:20px;color:var(--accent);transition:transform 0.2s;display:inline-block}
 .accent-bar{position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height 0.3s}
 .project-card:hover .accent-bar{height:100%}
+.featured-badge{display:inline-block;font-size:10px;letter-spacing:2px;padding:4px 10px;background:rgba(0,255,136,0.1);color:var(--accent);border:1px solid rgba(0,255,136,0.3);margin-bottom:16px}
+/* Mini network viz */
+.net-viz{width:100%;height:160px;position:relative}
+.net-node{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.net-node.offline{background:#ff4444}
+.net-node.hub{width:16px;height:16px;box-shadow:0 0 12px rgba(0,255,136,0.6)}
+.net-line{position:absolute;height:1px;background:rgba(0,255,136,0.25);transform-origin:left center}
+.net-label{position:absolute;font-size:9px;color:var(--muted);letter-spacing:1px;white-space:nowrap}
+.ping-anim{position:absolute;width:10px;height:10px;border-radius:50%;border:1px solid var(--accent);animation:ping 2s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:0.8}100%{transform:scale(3);opacity:0}}
 .contact-box{border:1px solid var(--border);padding:48px;text-align:center;position:relative;overflow:hidden}
 .contact-box::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:80px;height:2px;background:var(--accent)}
 .contact-email{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(18px,4vw,32px);letter-spacing:-1px;color:var(--accent);margin:24px 0;word-break:break-all}
@@ -72,6 +80,8 @@ h2.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:36px;le
 footer{border-top:1px solid var(--border);padding:24px 40px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);letter-spacing:1px}
 .scanline-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;overflow:hidden;opacity:0.02}
 .scanline{position:absolute;width:100%;height:4px;background:white;animation:scanline 6s linear infinite}
+.gh-link{font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:1px;display:flex;align-items:center;gap:6px;margin-top:16px;transition:color 0.2s}
+.gh-link:hover{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -92,9 +102,7 @@ footer{border-top:1px solid var(--border);padding:24px 40px;display:flex;justify
     <span class="name-line">Akul</span>
     <span class="name-line highlight">Cikul<span class="cursor"></span></span>
   </h1>
-  <p class="hero-desc">
-    Full-stack developer building fast, clean, and scalable software. I write code that ships — from terminal to production.
-  </p>
+  <p class="hero-desc">Full-stack developer building fast, clean, and scalable software. I write code that ships — from terminal to production.</p>
   <div class="btn-row">
     <a class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View my work</a>
     <a class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</a>
@@ -114,7 +122,7 @@ footer{border-top:1px solid var(--border);padding:24px 40px;display:flex;justify
     <div class="skill-card">
       <div class="skill-icon">◈</div>
       <div class="skill-name">Python</div>
-      <div style="font-size:11px;color:var(--muted)">FastAPI · Django · ML</div>
+      <div style="font-size:11px;color:var(--muted)">FastAPI · Flask · psutil</div>
       <div class="skill-level"><div class="skill-fill" style="width:85%"></div></div>
     </div>
     <div class="skill-card">
@@ -136,11 +144,65 @@ footer{border-top:1px solid var(--border);padding:24px 40px;display:flex;justify
   <div class="divider"></div>
   <h2 class="section-title">Projects</h2>
   <div class="projects-grid">
+
+    <!-- FEATURED: Network Dashboard -->
+    <div class="project-card featured" style="grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;">
+      <div class="accent-bar"></div>
+      <div style="padding:32px 28px">
+        <span class="featured-badge">featured project</span>
+        <div class="proj-num">00 —</div>
+        <div class="proj-title">Network Operations Dashboard</div>
+        <div class="proj-desc">Real-time monitoring dashboard for network locations (Frankfurt &amp; Vienna). Interactive Leaflet map with dark theme, live CPU/RAM/disk stats via psutil, ping simulation with latency/jitter metrics, toast notifications, and activity log. Full-stack Flask app with modular Vanilla JS frontend.</div>
+        <div class="proj-tags">
+          <span class="proj-tag live">● live</span>
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">Flask</span>
+          <span class="proj-tag">Leaflet</span>
+          <span class="proj-tag">Vanilla JS</span>
+          <span class="proj-tag">psutil</span>
+          <span class="proj-tag">CSS Grid</span>
+        </div>
+        <a href="https://github.com/gerstam/network-dashboard" class="gh-link" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          github.com/gerstam/network-dashboard
+        </a>
+      </div>
+      <div style="background:var(--surface2);border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:32px;position:relative;overflow:hidden">
+        <!-- Mini network visualization -->
+        <div class="net-viz">
+          <!-- Lines first -->
+          <div class="net-line" style="left:85px;top:80px;width:110px;transform:rotate(-18deg)"></div>
+          <div class="net-line" style="left:85px;top:80px;width:85px;transform:rotate(35deg)"></div>
+          <div class="net-line" style="left:85px;top:80px;width:130px;transform:rotate(70deg)"></div>
+          <div class="net-line" style="left:195px;top:57px;width:60px;transform:rotate(15deg)"></div>
+          <!-- Hub (Frankfurt) -->
+          <div class="ping-anim" style="left:82px;top:77px"></div>
+          <div class="net-node hub" style="left:82px;top:77px"></div>
+          <div class="net-label" style="left:62px;top:96px">Frankfurt</div>
+          <div class="net-label" style="left:62px;top:108px;color:#00ff88;font-size:8px">● online</div>
+          <!-- Vienna (offline) -->
+          <div class="net-node offline" style="left:190px;top:54px"></div>
+          <div class="net-label" style="left:203px;top:50px">Vienna</div>
+          <div class="net-label" style="left:203px;top:62px;color:#ff4444;font-size:8px">● offline</div>
+          <!-- Other nodes -->
+          <div class="net-node" style="left:160px;top:100px;width:7px;height:7px;background:rgba(0,255,136,0.4)"></div>
+          <div class="net-node" style="left:120px;top:130px;width:6px;height:6px;background:rgba(0,255,136,0.3)"></div>
+          <div class="net-node" style="left:250px;top:70px;width:6px;height:6px;background:rgba(0,255,136,0.25)"></div>
+          <!-- Stats panel -->
+          <div style="position:absolute;bottom:0;right:0;background:rgba(0,0,0,0.6);border:1px solid var(--border);padding:10px 14px;font-size:9px;letter-spacing:1px">
+            <div style="color:var(--muted);margin-bottom:4px">CPU <span style="color:var(--accent)">42%</span></div>
+            <div style="color:var(--muted);margin-bottom:4px">RAM <span style="color:var(--accent)">61%</span></div>
+            <div style="color:var(--muted)">PING <span style="color:var(--accent)">12ms</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="project-card">
       <div class="accent-bar"></div>
       <div class="proj-num">01 —</div>
       <div class="proj-title">DevFlow CLI</div>
-      <div class="proj-desc">A terminal-first workflow automation tool. Manages git, docker, and deploys with single commands.</div>
+      <div class="proj-desc">Terminal-first workflow automation. Manages git, docker, and deploys with single commands.</div>
       <div class="proj-tags">
         <span class="proj-tag">Node.js</span>
         <span class="proj-tag">Shell</span>
@@ -206,6 +268,5 @@ footer{border-top:1px solid var(--border);padding:24px 40px;display:flex;justify
   <span>© 2026 Akul Cikul</span>
   <span>built with caffeine &amp; vim</span>
 </footer>
-
 </body>
 </html>
