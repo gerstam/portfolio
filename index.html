@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;--surface:#111;--surface2:#1a1a1a;
+  --accent:#00ff88;--accent2:#ff6b35;--accent3:#7c5cfc;
+  --text:#f0f0f0;--muted:#888;--border:#222;
+}
+body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;overflow-x:hidden}
+.cursor{width:8px;height:8px;background:var(--accent);display:inline-block;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scanline{0%{top:-10%}100%{top:110%}}
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,10,10,0.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:16px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:2px;color:var(--accent)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;cursor:pointer}
+.nav-links a:hover{color:var(--accent)}
+section{padding:80px 40px;max-width:900px;margin:0 auto}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:80px 40px;max-width:900px;margin:0 auto}
+.tag{font-size:12px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;animation:slideIn 0.6s ease both}
+h1.name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,8vw,96px);line-height:0.95;letter-spacing:-2px;margin-bottom:24px;animation:fadeUp 0.8s ease 0.2s both}
+.name-line{display:block}
+.name-line.highlight{color:var(--accent);-webkit-text-stroke:0px;text-shadow:0 0 40px rgba(0,255,136,0.3)}
+.hero-desc{font-size:14px;color:var(--muted);line-height:2;max-width:480px;margin-bottom:48px;animation:fadeUp 0.8s ease 0.4s both}
+.btn-row{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.6s both}
+.btn{padding:14px 28px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-primary{background:var(--accent);color:#000;font-weight:700}
+.btn-primary:hover{background:#00cc6a;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.divider{width:60px;height:2px;background:var(--accent);margin-bottom:40px}
+h2.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:36px;letter-spacing:-1px;margin-bottom:48px}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.skill-card{background:var(--surface);padding:28px 24px;transition:background 0.2s}
+.skill-card:hover{background:var(--surface2)}
+.skill-icon{font-size:24px;margin-bottom:12px}
+.skill-name{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:6px}
+.skill-level{height:2px;background:var(--border);margin-top:12px}
+.skill-fill{height:100%;background:var(--accent);transition:width 1s ease}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.project-card{background:var(--surface);padding:32px 28px;transition:background 0.2s;cursor:pointer;position:relative;overflow:hidden}
+.project-card:hover{background:var(--surface2)}
+.project-card:hover .proj-arrow{transform:translate(4px,-4px)}
+.proj-num{font-size:11px;color:var(--muted);letter-spacing:3px;margin-bottom:16px}
+.proj-title{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;margin-bottom:10px;line-height:1.2}
+.proj-desc{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.proj-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.proj-tag{font-size:10px;padding:4px 10px;border:1px solid var(--border);color:var(--muted);letter-spacing:1px}
+.proj-arrow{font-size:20px;color:var(--accent);transition:transform 0.2s;display:inline-block}
+.accent-bar{position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height 0.3s}
+.project-card:hover .accent-bar{height:100%}
+.contact-box{border:1px solid var(--border);padding:48px;text-align:center;position:relative;overflow:hidden}
+.contact-box::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:80px;height:2px;background:var(--accent)}
+.contact-email{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(18px,4vw,32px);letter-spacing:-1px;color:var(--accent);margin:24px 0;word-break:break-all}
+.status-dot{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,0.4)}50%{box-shadow:0 0 0 8px rgba(0,255,136,0)}}
+.social-row{display:flex;justify-content:center;gap:24px;margin-top:32px}
+.social-link{color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;border-bottom:1px solid transparent}
+.social-link:hover{color:var(--accent);border-color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:24px 40px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);letter-spacing:1px}
+.scanline-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;overflow:hidden;opacity:0.02}
+.scanline{position:absolute;width:100%;height:4px;background:white;animation:scanline 6s linear infinite}
+</style>
+</head>
+<body>
+<div class="scanline-wrap"><div class="scanline"></div></div>
+
+<nav>
+  <div class="nav-logo">ak://cikul</div>
+  <div class="nav-links">
+    <a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">about</a>
+    <a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">work</a>
+    <a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">contact</a>
+  </div>
+</nav>
+
+<div class="hero" id="about">
+  <div class="tag">// available for work</div>
+  <h1 class="name">
+    <span class="name-line">Akul</span>
+    <span class="name-line highlight">Cikul<span class="cursor"></span></span>
+  </h1>
+  <p class="hero-desc">
+    Full-stack developer building fast, clean, and scalable software. I write code that ships — from terminal to production.
+  </p>
+  <div class="btn-row">
+    <a class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View my work</a>
+    <a class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</a>
+  </div>
+</div>
+
+<section>
+  <div class="divider"></div>
+  <h2 class="section-title">Stack</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">⬡</div>
+      <div class="skill-name">JavaScript / TS</div>
+      <div style="font-size:11px;color:var(--muted)">React · Next.js · Node</div>
+      <div class="skill-level"><div class="skill-fill" style="width:92%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">◈</div>
+      <div class="skill-name">Python</div>
+      <div style="font-size:11px;color:var(--muted)">FastAPI · Django · ML</div>
+      <div class="skill-level"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">◉</div>
+      <div class="skill-name">Databases</div>
+      <div style="font-size:11px;color:var(--muted)">Postgres · Redis · Mongo</div>
+      <div class="skill-level"><div class="skill-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⬢</div>
+      <div class="skill-name">DevOps</div>
+      <div style="font-size:11px;color:var(--muted)">Docker · CI/CD · AWS</div>
+      <div class="skill-level"><div class="skill-fill" style="width:74%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="divider"></div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="accent-bar"></div>
+      <div class="proj-num">01 —</div>
+      <div class="proj-title">DevFlow CLI</div>
+      <div class="proj-desc">A terminal-first workflow automation tool. Manages git, docker, and deploys with single commands.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Node.js</span>
+        <span class="proj-tag">Shell</span>
+        <span class="proj-tag">CLI</span>
+      </div>
+      <span class="proj-arrow">↗</span>
+    </div>
+    <div class="project-card">
+      <div class="accent-bar"></div>
+      <div class="proj-num">02 —</div>
+      <div class="proj-title">NullDB</div>
+      <div class="proj-desc">Lightweight in-memory key-value store with TTL support and a REST API. Built for speed.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">FastAPI</span>
+        <span class="proj-tag">Redis-like</span>
+      </div>
+      <span class="proj-arrow">↗</span>
+    </div>
+    <div class="project-card">
+      <div class="accent-bar"></div>
+      <div class="proj-num">03 —</div>
+      <div class="proj-title">Phantom UI</div>
+      <div class="proj-desc">Component library with dark-first design. Zero runtime dependencies, CSS variables only.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">React</span>
+        <span class="proj-tag">TypeScript</span>
+        <span class="proj-tag">CSS</span>
+      </div>
+      <span class="proj-arrow">↗</span>
+    </div>
+    <div class="project-card">
+      <div class="accent-bar"></div>
+      <div class="proj-num">04 —</div>
+      <div class="proj-title">CodeLens API</div>
+      <div class="proj-desc">Static analysis API for GitHub repos. Detects code smells, complexity, and security issues.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">AST</span>
+        <span class="proj-tag">GitHub API</span>
+      </div>
+      <span class="proj-arrow">↗</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="divider"></div>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-box">
+    <div style="font-size:12px;letter-spacing:2px;color:var(--muted)"><span class="status-dot"></span>open to new projects</div>
+    <div class="contact-email">akul@cikul.dev</div>
+    <p style="font-size:13px;color:var(--muted);line-height:2">Got a project? Let's build something that matters.</p>
+    <div class="social-row">
+      <a class="social-link" href="#">GitHub</a>
+      <a class="social-link" href="#">LinkedIn</a>
+      <a class="social-link" href="#">Twitter</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Akul Cikul</span>
+  <span>built with caffeine &amp; vim</span>
+</footer>
+
+</body>
+</html>
